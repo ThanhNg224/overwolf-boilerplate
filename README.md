@@ -1,21 +1,25 @@
 # Overwolf Boilerplate
 
-A starter for desktop Overwolf WebApps with React, TypeScript, Vite, and an
-Express API. The development window is a component gallery, not Storybook.
+A starter for a desktop Overwolf WebApp using React, TypeScript and Vite, with an Express API for local development and server-side features.
 
-## Development
+## Project layout
 
-Use Node.js 24 LTS and npm. This project uses the committed npm lockfile.
+| Part | What it does |
+| --- | --- |
+| [Overwolf manifest](dist/overwolf/manifest.json) | Declares the background, desktop and development windows and their local debug URLs. |
+| [React client](src/app/App.tsx) | Renders the desktop UI. The [development window](src/app/Dev.tsx) is a component gallery, not Storybook. |
+| [Express API](src/server.ts) | Mounts the example [hello endpoint](src/lib/router.ts) under `/api`. [Vite](vite.config.js) proxies browser requests to the API in development. |
+
+## Develop
+
+Use Node.js 24 LTS and npm with the committed lockfile.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-The client uses `http://localhost:3000`, matching the Overwolf manifest. Set
-`PORT` in the environment or a root `.env` file to change the API port
-(default 3001). Vite proxies `/api` to that port, including `GET /api/hello`.
-Run the servers separately with `npm run client:dev` and `npm run server:dev`.
+Open [localhost:3000](http://localhost:3000) for the client. The API defaults to port **3001**; set `PORT` in your environment or root `.env` to change it. The client port is fixed to match the manifest’s debug URLs. Try [the proxied hello endpoint](http://localhost:3000/api/hello), or run `npm run client:dev` and `npm run server:dev` separately.
 
 ## Build and verify
 
@@ -25,10 +29,8 @@ npm run build
 npm run test:smoke
 ```
 
-The build emits the API at `dist/server/server.js` and the three app pages in
-`dist/overwolf/build/`. `npm start` starts only the built API. Smoke tests
-verify all declared window files and make a real HTTP request to the built API.
-To check the native integration, use the Windows Overwolf client with developer
-access and load `dist/overwolf/` as an unpacked extension. CI does not run Overwolf.
+`npm test` checks types, formatting and lint. The build writes the Express entry point to `dist/server/server.js` and the three app pages to `dist/overwolf/build/`. [The smoke tests](test/smoke.test.mjs) verify each manifest window has a built page and make an HTTP request to the built API. `npm start` starts the built API only.
 
-MIT. See [LICENSE](LICENSE) for the original notice.
+For native testing, load `dist/overwolf/` as an unpacked extension in the Windows Overwolf client with developer access. [CI](.github/workflows/ci.yml) verifies the web build and HTTP smoke tests, not the native client.
+
+MIT. See [LICENSE](LICENSE).
