@@ -1,3 +1,4 @@
+import type { JSX } from 'react';
 import logo from './logo.svg';
 import styles from './App.module.css';
 import Welcome from './components/Welcome/Welcome';

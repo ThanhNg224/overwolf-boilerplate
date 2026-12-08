@@ -1,5 +1,6 @@
+import type { JSX } from 'react';
 import styles from './Dev.module.css';
-import { HashRouter as Router, Switch, Route, Link } from 'react-router-dom';
+import { HashRouter as Router, Routes, Route, Link } from 'react-router-dom';
 import * as examples from './components/examples';
 
 const examplesList = Object.entries(examples)
@@ -26,16 +27,16 @@ function App(): JSX.Element {
           </nav>
         </aside>
         <main className={styles.main}>
-          <Switch>
-            <Route exact path="/">
-              Please select an example
-            </Route>
+          <Routes>
+            <Route path="/" element={<p>Please select an example</p>} />
             {examplesList.map((example) => (
-              <Route key={example.title} exact path={`/${example.title}`}>
-                <example.component />
-              </Route>
+              <Route
+                key={example.title}
+                path={`/${example.title}`}
+                element={<example.component />}
+              />
             ))}
-          </Switch>
+          </Routes>
         </main>
       </div>
     </Router>

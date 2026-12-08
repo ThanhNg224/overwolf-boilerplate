@@ -2,15 +2,17 @@ import dotenv from 'dotenv';
 dotenv.config();
 
 import { defineConfig } from 'vite';
-import reactRefresh from '@vitejs/plugin-react-refresh';
+import react from '@vitejs/plugin-react';
 import { resolve } from 'path';
 
 const { PORT = 3001 } = process.env;
 
 // https://vitejs.dev/config/
 export default defineConfig({
-  plugins: [reactRefresh()],
+  plugins: [react()],
   server: {
+    port: 3000,
+    strictPort: true,
     proxy: {
       '/api': {
         target: `http://localhost:${PORT}`,
@@ -22,6 +24,7 @@ export default defineConfig({
   base: './',
   build: {
     target: 'esnext',
+    emptyOutDir: true,
     outDir: resolve(__dirname, 'dist/overwolf/build'),
     rollupOptions: {
       input: {
@@ -30,8 +33,5 @@ export default defineConfig({
         index: resolve(__dirname, 'src/app/index.html'),
       },
     },
-  },
-  esbuild: {
-    jsxInject: `import React from 'react'`,
   },
 });

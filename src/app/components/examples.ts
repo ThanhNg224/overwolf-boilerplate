@@ -1,3 +1,4 @@
+import type { JSX } from 'react';
 export type Example = () => JSX.Element;
 export * from './Button/Button.examples';
 export * from './HardwareInfo/HardwareInfo.examples';

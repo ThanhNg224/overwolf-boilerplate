@@ -3,7 +3,8 @@
   "compilerOptions": {
     "outDir": "dist/server",
     "module": "commonjs",
-    "noEmit": false
+    "noEmit": false,
+    "moduleResolution": "Node"
   },
   "include": ["src/*.ts"],
   "exclude": ["src/app"]

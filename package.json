@@ -5,38 +5,36 @@
   "scripts": {
     "dev": "concurrently \"npm run server:dev\" \"npm run client:dev\"",
     "client:dev": "vite",
-    "server:dev": "ts-node-dev --project tsconfig.server.json src/server",
+    "server:dev": "node --watch --import tsx src/server.ts",
     "client:build": "vite build",
     "server:build": "tsc --project tsconfig.server.json",
     "build": "npm run server:build && npm run client:build",
     "serve": "vite preview",
-    "prepare": "husky install",
-    "test": "tsc && prettier --check . && eslint . && stylelint \"**/*.css\"",
-    "start": "node dist/server/server.js"
+    "prepare": "husky",
+    "test": "tsc --noEmit && tsc --project tsconfig.server.json --noEmit && prettier --check . && eslint . --max-warnings 0 && stylelint \"src/**/*.css\"",
+    "start": "node dist/server/server.js",
+    "test:smoke": "node --test test/smoke.test.mjs"
   },
   "devDependencies": {
+    "@eslint/js": "^9.38.0",
     "@overwolf/types": "^3.24.7",
     "@types/express": "^5.0.3",
     "@types/node": "^24.9.1",
     "@types/react": "^19.2.2",
     "@types/react-dom": "^19.2.2",
-    "@types/react-router-dom": "^5.3.3",
-    "@typescript-eslint/eslint-plugin": "^8.46.2",
-    "@typescript-eslint/parser": "^8.46.2",
     "@vitejs/plugin-react": "^5.0.4",
-    "@vitejs/plugin-react-refresh": "^1.3.6",
     "concurrently": "^9.2.1",
     "eslint": "^9.38.0",
     "eslint-config-prettier": "^10.1.8",
-    "http-proxy-middleware": "^3.0.5",
+    "globals": "^16.5.0",
     "husky": "^9.1.7",
     "lint-staged": "^16.2.5",
     "prettier": "3.6.2",
     "stylelint": "^16.25.0",
-    "stylelint-config-prettier": "^9.0.5",
     "stylelint-config-standard": "^39.0.1",
-    "ts-node-dev": "^2.0.0",
+    "tsx": "^4.22.0",
     "typescript": "^5.9.3",
+    "typescript-eslint": "^8.46.2",
     "vite": "^7.1.11"
   },
   "dependencies": {
@@ -45,5 +43,8 @@
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "react-router-dom": "^7.9.4"
+  },
+  "engines": {
+    "node": "^22.12.0 || >=24.0.0"
   }
 }

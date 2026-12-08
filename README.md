@@ -1,66 +1,34 @@
 # Overwolf Boilerplate
 
-> Quickly bootstrap a new project with Overwolf Boilerplate.
+A starter for desktop Overwolf WebApps with React, TypeScript, Vite, and an
+Express API. The development window is a component gallery, not Storybook.
 
-This boilerplate contains all the tools you need to build a modern web app with TypeScript, React, Vite, Storybook and Express.  
-You can use it to quickly bootstrap your project.
+## Development
 
-ESLint, stylelint, prettier, husky and lintstaged are configured to give you a solid development experience.
+Use Node.js 24 LTS and npm. This project uses the committed npm lockfile.
 
-## Installing / Developing
-
-First, [create a repository from this template](https://docs.github.com/en/github/creating-cloning-and-archiving-repositories/creating-a-repository-on-github/creating-a-repository-from-a-template).
-
-Now you are ready to go:
-
-```shell
-npm install
-```
-
-This will install the dependencies required to run the boilerplate.
-
-```shell
+```sh
+npm ci
 npm run dev
 ```
 
-Boom! These scripts run your client and server in development mode.
+The client uses `http://localhost:3000`, matching the Overwolf manifest. Set
+`PORT` in the environment or a root `.env` file to change the API port
+(default 3001). Vite proxies `/api` to that port, including `GET /api/hello`.
+Run the servers separately with `npm run client:dev` and `npm run server:dev`.
 
-The default PORTS are:
+## Build and verify
 
-- `3001` for the server
-- `3000` for the client
-
-If you don't like to call all scripts at once, you can also run:
-
-```shell
-npm run server:dev
-npm run client:dev
-```
-
-You can configure the server port by setting the `PORT` environment variable. Creating a `.env` file is supported.
-
-| KEY  | VALUE                                                         |
-| ---- | ------------------------------------------------------------- |
-| PORT | (Optional) Port for the server environment (defaults to 3001) |
-
-## Building
-
-To build the project, run:
-
-```shell
+```sh
+npm test
 npm run build
+npm run test:smoke
 ```
 
-This will start the server.
+The build emits the API at `dist/server/server.js` and the three app pages in
+`dist/overwolf/build/`. `npm start` starts only the built API. Smoke tests
+verify all declared window files and make a real HTTP request to the built API.
+To check the native integration, use the Windows Overwolf client with developer
+access and load `dist/overwolf/` as an unpacked extension. CI does not run Overwolf.
 
-```shell
-npm start
-```
-
-## Tests
-
-A test runner is not installed (right now). But TypeScript, linter and prettier are checked on commit and push thanks to husky and lintstaged.
-
-## Licensing
-
-MIT
+MIT. See [LICENSE](LICENSE) for the original notice.
