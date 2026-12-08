@@ -1,12 +1,8 @@
-import { waitForOverwolf } from './utils/overwolf';
+import { restoreDeclaredWindow, waitForOverwolf } from './utils/overwolf';
 
-console.log('Starting background process');
-waitForOverwolf().then(() => {
-  overwolf.windows.obtainDeclaredWindow('desktop', (result) => {
-    overwolf.windows.restore(result.window.id, console.log);
-  });
+void waitForOverwolf().then((host) => {
+  if (!host) return;
 
-  overwolf.windows.obtainDeclaredWindow('development', (result) => {
-    overwolf.windows.restore(result.window.id, console.log);
-  });
+  restoreDeclaredWindow(host.windows, 'desktop');
+  restoreDeclaredWindow(host.windows, 'development');
 });

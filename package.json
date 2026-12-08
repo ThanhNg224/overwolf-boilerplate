@@ -11,8 +11,9 @@
     "build": "npm run server:build && npm run client:build",
     "serve": "vite preview",
     "prepare": "husky",
-    "test": "tsc --noEmit && tsc --project tsconfig.server.json --noEmit && prettier --check . && eslint . --max-warnings 0 && stylelint \"src/**/*.css\"",
+    "test": "tsc --noEmit && tsc --project tsconfig.server.json --noEmit && prettier --check . && eslint . --max-warnings 0 && stylelint \"src/**/*.css\" && npm run test:host",
     "start": "node dist/server/server.js",
+    "test:host": "node --import tsx --test test/overwolf-host.test.ts",
     "test:smoke": "node --test test/smoke.test.mjs"
   },
   "devDependencies": {

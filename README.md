@@ -4,11 +4,11 @@ A starter for a desktop Overwolf WebApp using React, TypeScript and Vite, with a
 
 ## Project layout
 
-| Part | What it does |
-| --- | --- |
-| [Overwolf manifest](dist/overwolf/manifest.json) | Declares the background, desktop and development windows and their local debug URLs. |
-| [React client](src/app/App.tsx) | Renders the desktop UI. The [development window](src/app/Dev.tsx) is a component gallery, not Storybook. |
-| [Express API](src/server.ts) | Mounts the example [hello endpoint](src/lib/router.ts) under `/api`. [Vite](vite.config.js) proxies browser requests to the API in development. |
+| Part                                             | What it does                                                                                                                                    |
+| ------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Overwolf manifest](dist/overwolf/manifest.json) | Declares the background, desktop and development windows and their local debug URLs.                                                            |
+| [React client](src/app/App.tsx)                  | Renders the desktop UI. The [development window](src/app/Dev.tsx) is a component gallery, not Storybook.                                        |
+| [Express API](src/server.ts)                     | Mounts the example [hello endpoint](src/lib/router.ts) under `/api`. [Vite](vite.config.js) proxies browser requests to the API in development. |
 
 ## Develop
 
@@ -29,7 +29,7 @@ npm run build
 npm run test:smoke
 ```
 
-`npm test` checks types, formatting and lint. The build writes the Express entry point to `dist/server/server.js` and the three app pages to `dist/overwolf/build/`. [The smoke tests](test/smoke.test.mjs) verify each manifest window has a built page and make an HTTP request to the built API. `npm start` starts the built API only.
+`npm test` checks types, formatting and lint, plus browser fallback and native API handling with mocked Overwolf APIs. The build writes the Express entry point to `dist/server/server.js` and the three app pages to `dist/overwolf/build/`. [The smoke tests](test/smoke.test.mjs) verify each manifest window has a built page and make an HTTP request to the built API. `npm start` starts the built API only.
 
 For native testing, load `dist/overwolf/` as an unpacked extension in the Windows Overwolf client with developer access. [CI](.github/workflows/ci.yml) verifies the web build and HTTP smoke tests, not the native client.
 
